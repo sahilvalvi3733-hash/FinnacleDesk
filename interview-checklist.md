@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.In gemini_client.py, call_gemini() retries any exception up to 3 attempts total using tenacity (stop_after_attempt(3) and wait_exponential(multiplier=1, min=1, max=4), waiting 1s then 2s between attempts). If all 3 attempts fail, it catches RetryError and raises GeminiAPIError, which handler.py catches and turns into a friendly "I apologize, but I'm having trouble connecting right now..." reply without exposing internal errors. Verified via tests/test_module1.py (test_a_failure_is_retried, test_it_gives_up_after_three_attempts) and the Wi-Fi-off done check, which returned the apology after 3.1 seconds.
-5.
-6.
-7.Each answer reports real token counts from response.usage_metadata (prompt_token_count -> input_tokens, candidates_token_count -> output_tokens, total_token_count -> total_tokens) and total elapsed duration measured outside the retry loop, while @traceable logs usage to LangSmith for cost tracking. On my What is FinnacleDesk? che   ck, it used 44 input / 42 output (86 total) tokens in 5.48s.
+1. 
+2. 
+3. 
+4. In `gemini_client.py`, `call_gemini()` retries any exception up to 3 attempts total using tenacity (`stop_after_attempt(3)` and `wait_exponential(multiplier=1, min=1, max=4)`, waiting 1s then 2s between attempts). If all 3 attempts fail, it catches `RetryError` and raises `GeminiAPIError`, which `handler.py` catches and turns into a friendly `"I apologize, but I'm having trouble connecting right now..."` reply without exposing internal errors. Verified via `tests/test_module1.py` (`test_a_failure_is_retried`, `test_it_gives_up_after_three_attempts`) and the Wi-Fi-off done check, which returned the apology after 3.1 seconds.
+5. 
+6. 
+7. Each answer reports real token counts from `response.usage_metadata` (`prompt_token_count` -> `input_tokens`, `candidates_token_count` -> `output_tokens`, `total_token_count` -> `total_tokens`) and total elapsed `duration` measured outside the retry loop, while `@traceable` logs usage to LangSmith for cost tracking. On my `What is FinnacleDesk?` check, it used 44 input / 42 output (86 total) tokens in 5.48s.
 8.
