@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from langsmith import traceable
-from tenacity import retry, stop_after_attempt, wait_exponential
+from tenacity import retry, stop_after_attempt, wait_exponential, RetryError
 
 load_dotenv()  # the keys come from .env; never print them
 
@@ -49,4 +49,43 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Step 3: Start timing
+    start_time = time.time()
+    
+    # Step 1: Define retry-decorated inner function
+    @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4))
+    def _make_call():
+        # Step 2: Create client and call API
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=message_text,
+            config=types.GenerateContentConfig(system_instruction=system_instruction)
+        )
+        return response
+    
+    # Step 4: Call with error handling
+    try:
+        response = _make_call()
+    except RetryError:
+        raise GeminiAPIError("Gemini API unavailable after 3 attempts")
+    
+    # Step 5: Extract response text
+    reply_text = getattr(response, "text", "") or ""
+    
+    # Step 6: Extract token counts
+    usage_metadata = {
+        "input_tokens": response.usage_metadata.prompt_token_count,
+        "output_tokens": response.usage_metadata.candidates_token_count,
+        "total_tokens": response.usage_metadata.total_token_count
+    }
+    
+    # Step 3: Calculate duration
+    duration = time.time() - start_time
+    
+    # Step 7: Return structured result
+    return {
+        "reply": reply_text,
+        "usage_metadata": usage_metadata,
+        "duration": duration
+    }
