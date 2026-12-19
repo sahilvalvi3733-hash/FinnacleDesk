@@ -47,6 +47,6 @@ For each question, write two or three sentences in your own words, with one real
 
 6. Module 2 relies on vector similarity search (`top-k` with `TOP_K = 5` and cosine distance over 12 rule embeddings in Chroma via `build_index.py` and `handbook_search.py`) to match questions by meaning rather than exact keywords, plus a set lookup of returned `rule_id`s in `found_rule_ids()` to verify citations in one step regardless of handbook size.
 
-7. Each answer reports real token counts from `response.usage_metadata` (`prompt_token_count` -> `input_tokens`, `candidates_token_count` -> `output_tokens`, `total_token_count` -> `total_tokens`) and total elapsed `duration` measured outside the retry loop, while `@traceable` logs usage to LangSmith for cost tracking. On my `What is FinnacleDesk?` check, it used 44 input / 42 output (86 total) tokens in 5.48s.
+7. Each answer reports real token counts from `response.usage_metadata` (`prompt_token_count` -> `input_tokens`, `candidates_token_count` -> `output_tokens`, `total_token_count` -> `total_tokens`) and total elapsed `duration` measured outside the retry loop, while `@traceable` logs usage to /LangSmith for cost tracking. On my `What is FinnacleDesk]=\\` check, it used 44 input / 42 output (86 total) tokens in 5.48s.
 
 8. —
