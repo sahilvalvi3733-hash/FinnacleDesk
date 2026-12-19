@@ -106,5 +106,5 @@ Implemented `decide_claim()` with all 10 steps from the plan. Code complete, run
 
 ## Finish, 2026-12-19T15:51:24Z
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code"."
-**Done:** Updated guide-state.md to Finish stage. Running key check on staged files.
-**Decision:** Preparing commit.
+**Done:** Updated guide-state.md to Finish stage. Key check found nothing. Committed 7 files with message "Module 4: deciding a claim in code".
+**Decision:** Module 4 complete.

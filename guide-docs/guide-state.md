@@ -1,6 +1,6 @@
 # Module 4: Guide State
 
-**Current stage:** Finish (Deploy)
+**Current stage:** Complete
 
 ## Stages completed
 - [x] Start
@@ -8,6 +8,6 @@
 - [x] Execution plan
 - [x] Code generation plan
 - [x] Code and test run
+- [x] Finish
 
-## Stages remaining
-- [ ] Finish
+Module 4 is complete.
