@@ -170,3 +170,8 @@ guide-docs/
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3a: the claims tool"."
 **Done:** Added the get_my_expense_claims tool to server.py (all twelve steps ticked). Ran all tests: pytest 7 passed, tools_check shows E017 has only EXP-0033 and E012 has only EXP-0031 and EXP-0027 newest first, check.py 8/8 passed. Checked against checklist: all four Must items PASS.
 **Decision:** Code and test run complete. Moving to Finish: updating guide-state.md and audit.md, staging files, checking for keys, then committing.
+
+## Finish, 2026-12-19T11:05:07Z
+**Student said:** (continuing from previous message)
+**Done:** Updated guide-state.md and audit.md. Staged all files, ran key check (found nothing), committed with message "Module 3a: the claims tool". Commit 542d298 adds 7 files, 481 insertions.
+**Decision:** Module 3a complete.

@@ -1,6 +1,6 @@
 # G.U.I.D.E. State: Module 3a
 
-**Current stage:** Finish
+**Current stage:** Complete
 
 ## Stages done
 - [x] Start
@@ -9,4 +9,4 @@
 - [x] Execution plan
 - [x] Code generation plan
 - [x] Code and test run
-- [ ] Finish
+- [x] Finish
