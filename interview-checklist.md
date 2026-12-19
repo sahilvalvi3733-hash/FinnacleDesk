@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. 
-2. 
-3. 
+2. In `handbook_search.py`, `search()` retrieves the top 5 (`TOP_K = 5`) closest passages from the 12-rule Chroma index and scores them as `1 - cosine_distance` clamped to `[0, 1]` (e.g., `FIN-001` scored `0.71` for `"What is my meal limit?"`). Then `found_rule_ids()` uses plain Python (`RULE_ID` regex) to keep only rule IDs that actually appeared in the retrieved passages, stripping out hallucinated IDs like `FIN-099` as verified by `tests/test_module2.py` and the `FIN-099` done check.
+3. In `finnacle_mcp_server/server.py`, `get_my_expense_claims(ctx)` takes zero inputs from the AI model (enforced by an empty Pydantic model `GetMyExpenseClaimsInput`), so the model can never pass someone else's employee ID. Instead, `asker_id_from(ctx)` reads who is asking from the system-set `_meta` (`getattr(ctx.request_context.meta, "asker_id", None)`), raising an error if missing and otherwise returning only that employee's claims newest first (e.g., `E017` sees only `EXP-0033` and `E012` sees `EXP-0031` then `EXP-0027`).
 4. In `gemini_client.py`, `call_gemini()` retries any exception up to 3 attempts total using tenacity (`stop_after_attempt(3)` and `wait_exponential(multiplier=1, min=1, max=4)`, waiting 1s then 2s between attempts). If all 3 attempts fail, it catches `RetryError` and raises `GeminiAPIError`, which `handler.py` catches and turns into a friendly `"I apologize, but I'm having trouble connecting right now..."` reply without exposing internal errors. Verified via `tests/test_module1.py` (`test_a_failure_is_retried`, `test_it_gives_up_after_three_attempts`) and the Wi-Fi-off done check, which returned the apology after 3.1 seconds.
 5. 
-6. 
+6. Module 2 relies on vector similarity search (`top-k` with `TOP_K = 5` and cosine distance over 12 rule embeddings in Chroma via `build_index.py` and `handbook_search.py`) to match questions by meaning rather than exact keywords, plus a set lookup of returned `rule_id`s in `found_rule_ids()` to verify citations in one step regardless of handbook size.
 7. Each answer reports real token counts from `response.usage_metadata` (`prompt_token_count` -> `input_tokens`, `candidates_token_count` -> `output_tokens`, `total_token_count` -> `total_tokens`) and total elapsed `duration` measured outside the retry loop, while `@traceable` logs usage to LangSmith for cost tracking. On my `What is FinnacleDesk?` check, it used 44 input / 42 output (86 total) tokens in 5.48s.
 8.
